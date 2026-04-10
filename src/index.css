@@ -1,0 +1,214 @@
+/* ===== FLASH UI - TECTONIC THEME ===== */
+:root {
+  --bg-color: #030303;
+  --bg-secondary: #0a0a0a;
+  --accent-primary: #6366f1;
+  --accent-secondary: #a855f7;
+  --accent-glow: rgba(99, 102, 241, 0.15);
+  --fragment-border: rgba(255, 255, 255, 0.08);
+  --fragment-bg: rgba(255, 255, 255, 0.02);
+  --fragment-bg-hover: rgba(255, 255, 255, 0.04);
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --tectonic-edge: #4f46e5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ===== Background Signature ===== */
+.flash-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(79, 70, 229, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.08) 0%, transparent 40%),
+    #050505;
+}
+
+.flash-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* ===== Tipografía ===== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.luminous-text {
+  text-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+}
+
+.gradient-text {
+  background: linear-gradient(to right, #818cf8, #c084fc, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== Fragment Cards (Tectonic Style) ===== */
+.fragment {
+  position: relative;
+  background: var(--fragment-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--fragment-border);
+  border-radius: 0 0 12px 0;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 92%, 94% 100%, 0% 100%);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  animation: fragmentEntry 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.fragment.visible {
+  opacity: 1;
+}
+
+.fragment:hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: rgba(99, 102, 241, 0.5);
+  background: var(--fragment-bg-hover);
+  box-shadow:
+    0 20px 40px -20px rgba(0, 0, 0, 0.6),
+    0 0 25px rgba(79, 70, 229, 0.15);
+}
+
+.fragment::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 0%;
+  background: linear-gradient(to bottom, var(--tectonic-edge), transparent);
+  transition: height 0.4s ease;
+}
+
+.fragment:hover::before {
+  height: 65%;
+}
+
+@keyframes fragmentEntry {
+  from {
+    transform: translateY(25px) rotateX(8deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) rotateX(0);
+    opacity: 1;
+  }
+}
+
+/* ===== Loading Shimmer ===== */
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ===== Badge Animado ===== */
+.badge-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.badge-glow::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, transparent 70%);
+  animation: pulse 3s infinite;
+  opacity: 0.5;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 0.6;
+  }
+}
+
+/* ===== Scrollbar Personalizado ===== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f1f1f;
+  border-radius: 10px;
+  border: 1px solid var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2f2f2f;
+}
+
+/* ===== Utilidades ===== */
+.text-balance {
+  text-wrap: balance;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .fragment {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 94%, 96% 100%, 0% 100%);
+  }
+}
+
+.fragment {
+  --glow-intensity: 0;
+  box-shadow: 0 0 calc(20px * var(--glow-intensity)) rgba(79, 70, 229, calc(0.15 * var(--glow-intensity)));
+}
